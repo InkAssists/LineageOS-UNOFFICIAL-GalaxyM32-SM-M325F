@@ -1,8 +1,8 @@
 # First install — LineageOS 24.0 for Galaxy M32 4G, India SKU (SM-M325F)
 
-Package: `lineage-24.0-20261124-UNOFFICIAL-m32dd.zip`
-SHA-256: `a6a78eba6e8072b8a2b11e1e193eb0644af4eb8b7a3a3635866c38d54f4703fb`
-Size: 1,367,520,863 bytes
+Package: `lineage-24.0-20261127-UNOFFICIAL-m32dd.zip`
+SHA-256: `d257dcd9eb29e1cbbe8dd914d38bb38d150c11a276275d718e39937af5861ec9`
+Size: 1,367,496,289 bytes
 
 Do **not** use the `m32` zip on this phone. Both packages pass the same assert, so a
 wrong-SKU zip will not be rejected — it will install and then boot-loop on mismatched
@@ -69,11 +69,11 @@ off the phone first. Nothing you push before this step survives it.
 
 ```
 adb shell mkdir -p /data/local/tmp
-adb push lineage-24.0-20261124-UNOFFICIAL-m32dd.zip /data/local/tmp/rom.zip
+adb push lineage-24.0-20261127-UNOFFICIAL-m32dd.zip /data/local/tmp/rom.zip
 adb shell md5sum /data/local/tmp/rom.zip
 ```
 
-Compare the md5 with `md5sum lineage-24.0-20261124-UNOFFICIAL-m32dd.zip` on your PC.
+Compare the md5 with `md5sum lineage-24.0-20261127-UNOFFICIAL-m32dd.zip` on your PC.
 Push to `/data/local/tmp`, never to `/sdcard` (the FUSE layer can report success while
 silently dropping data).
 
@@ -106,4 +106,4 @@ alone until the setup wizard appears.
 
 ## 6. Verify the installed build
 
-After setup, re-enable USB debugging and run `adb shell getprop ro.build.version.incremental`. It must return `1795557904`. A successful TWRP install message alone does not prove the new build booted.
+After setup, re-enable USB debugging and run `adb shell getprop ro.build.version.incremental`. It must return `1795793320`. A successful TWRP install message alone does not prove the new build booted.
