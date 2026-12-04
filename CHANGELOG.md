@@ -1,5 +1,19 @@
 # Changelog — Galaxy M32 4G (SM-M325F, India)
 
+## [lineage-24.0-20261204](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/tag/lineage-24.0-20261204) — 2026-12-04
+
+Unofficial LineageOS 24.0 (Android 17), full OTA for SM-M325F (`m32dd`), build `1796407877`. Android security patch `2026-11-01`.
+
+### Fixed
+- Added missing standard and car-kit Bluetooth SCO output routes for calls.
+- PhhIms lets AudioPolicy select the microphone when SCO is active; other IMS calls keep the existing built-in microphone override.
+
+### Validation and known issues
+- Both routing changes were verified in the package. The exact ZIP and Bluetooth calls on the India variant have not been tested on-device.
+- The preceding India build booted after a clean install. A data-preserving upgrade remains unverified; a userdata metadata-key error previously caused recovery to restart. See the installation guide before upgrading.
+- Intermittent call echo and ringback after answer were reported on the preceding build. Dual-SIM/IMS reliability and intermittent vibration remain unverified.
+
+
 ## [lineage-24.0-20261127] — 2026-11-27 (SM-M325F, India)
 
 Unofficial LineageOS 24.0 (Android 17), build incremental `1795793320`,
