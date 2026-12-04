@@ -1,27 +1,18 @@
-# LineageOS 24.0 UNOFFICIAL — Galaxy M32 4G (SM-M325F, India)
+# LineageOS 24.0 UNOFFICIAL — Samsung Galaxy M32 4G (India)
 
-Unofficial Android 17 build for **SM-M325F (`m32dd`) only**. Do not flash on the EU SM-M325FV. Recovery may accept either ZIP because they share the `m32` device assertion. That is not a compatibility check.
+This repository hosts unofficial LineageOS 24.0 (Android 17) full OTA packages for the Samsung Galaxy M32 4G **SM-M325F (`m32dd`)**. It is not affiliated with the official LineageOS project.
 
-## Downloads
+## Downloads and documentation
 
-[GitHub Releases](../../releases) · [Flash instructions](INSTALL.md) · [Changelog](CHANGELOG.md)
+- [Latest release](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/latest) — download the ROM ZIP and its SHA-256 checksum.
+- [All releases](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases) — browse previous builds and their release notes.
+- [Installation guide](INSTALL.md) — prerequisites, flashing steps, and recovery information.
+- [Changelog](CHANGELOG.md) — build changes, validation notes, and known issues.
 
-2026-11-27 · Build incremental `1795793320` · Security patch `2026-11-01`
+## Compatibility
 
-Back up your data off-device before unlocking or formatting. Never relock the bootloader while running custom firmware. Do not rely on this build for critical calls or dual-SIM service.
-
-## What's working
-
-The 2026-11-27 build booted on SM-M325F with both SIMs loaded and in service. LTE IMS registration was observed on both slots at different times. Playback, AudioFX, voice recording, and video recording with both cameras were tested on the previous build.
-
-## Known issues
-
-- **Dual SIM:** Reliable SIM slot 1 detection across reboots, dual-SIM calling, and mobile data have not been confirmed.
-- **Call audio:** Local voice feedback and inconsistent outgoing audio may occur. See the changelog for details.
-- **KernelSU:** Not included as a supported feature; aftermarket compatibility has not been tested.
-
-Other features are not covered by this test report. When reporting a problem, include your exact model, build incremental, and reproduction steps. Remove phone numbers, SIM identifiers, and other private data before posting logs publicly.
+Check your exact model number before flashing. The **SM-M325FV (EU)** has its own [release channel](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325FV/releases/latest). Both variants can report `m32` in recovery, so ZIP acceptance does not establish compatibility. Back up your data before installing and never relock the bootloader while running custom firmware.
 
 ## Credits
 
-Device trees: [samsung-mt6768-aosp](https://github.com/samsung-mt6768-aosp). TWRP: Mujammil. Thanks to Loki for testing the India build.
+Thanks to [LineageOS](https://lineageos.org/), [samsung-mt6768-aosp](https://github.com/samsung-mt6768-aosp) for the device trees, Mujammil for TWRP, and Loki for testing the India builds.
