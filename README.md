@@ -7,6 +7,7 @@ This repository hosts unofficial LineageOS 24.0 (Android 17) full OTA packages f
 - [Latest release](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/latest) — download the ROM ZIP and its SHA-256 checksum.
 - [All releases](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases) — browse previous builds and their release notes.
 - [Installation guide](INSTALL.md) — prerequisites, flashing steps, and recovery information.
+- [Optional Google Apps](GAPPS.md) — download and installation instructions.
 - [Changelog](CHANGELOG.md) — build changes, validation notes, and known issues.
 
 ## Compatibility

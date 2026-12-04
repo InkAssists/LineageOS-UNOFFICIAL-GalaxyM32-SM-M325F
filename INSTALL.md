@@ -1,8 +1,6 @@
 # First install — LineageOS 24.0 for Galaxy M32 4G, India SKU (SM-M325F)
 
-Package: `lineage-24.0-20261127-UNOFFICIAL-m32dd.zip`
-SHA-256: `d257dcd9eb29e1cbbe8dd914d38bb38d150c11a276275d718e39937af5861ec9`
-Size: 1,367,496,289 bytes
+Download the ROM ZIP and its SHA-256 file from the [latest India release](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/latest) and verify the checksum before flashing.
 
 Do **not** use the `m32` zip on this phone. Both packages pass the same assert, so a
 wrong-SKU zip will not be rejected — it will install and then boot-loop on mismatched
@@ -65,23 +63,15 @@ encryption metadata in place, and the new ROM will fail to boot.
 Everything in `/data` and `/sdcard` is gone after this step. Copy photos and downloads
 off the phone first. Nothing you push before this step survives it.
 
-## 3. Push the ROM
+## 3. Prepare the ROM ZIP
 
-```
-adb shell mkdir -p /data/local/tmp
-adb push lineage-24.0-20261127-UNOFFICIAL-m32dd.zip /data/local/tmp/rom.zip
-adb shell md5sum /data/local/tmp/rom.zip
-```
-
-Compare the md5 with `md5sum lineage-24.0-20261127-UNOFFICIAL-m32dd.zip` on your PC.
-Push to `/data/local/tmp`, never to `/sdcard` (the FUSE layer can report success while
-silently dropping data).
+Use a microSD card readable in TWRP for the verified ROM ZIP. Do not stage it in
+`/data/local/tmp` after formatting: creating that directory from recovery can prevent
+an encrypted clean install from booting.
 
 ## 4. Install
 
-```
-adb shell twrp install /data/local/tmp/rom.zip
-```
+In TWRP, choose **Install → Select Storage**, select the microSD card and choose the ROM ZIP.
 
 Expected tail of the output:
 
@@ -96,6 +86,8 @@ script succeeded: result was [1.000000]
 
 ## 5. Reboot
 
+If you want Google Apps, follow the [optional GApps guide](GAPPS.md) **before the first system boot**.
+
 ```
 adb shell sync
 adb shell twrp reboot
@@ -106,4 +98,4 @@ alone until the setup wizard appears.
 
 ## 6. Verify the installed build
 
-After setup, re-enable USB debugging and run `adb shell getprop ro.build.version.incremental`. It must return `1795793320`. A successful TWRP install message alone does not prove the new build booted.
+After setup, re-enable USB debugging and compare `adb shell getprop ro.build.version.incremental` with the build ID in the release notes. A successful TWRP install message alone does not prove the new build booted.
