@@ -27,7 +27,7 @@ the phone. It disables the auto-restore of stock recovery and Samsung's security
 services that otherwise fight the custom ROM. Skip it if the phone already ran a
 custom ROM before.
 
-Before starting, back up your data off-device. Bootloader unlocking and Format Data erase user data. Use only an SM-M325F-compatible TWRP and vbmeta setup; do not use EU recovery or firmware files. Never relock the bootloader while running a custom ROM.
+Before starting, back up your data off-device. Bootloader unlocking and Format Data erase user data. This guide documents the TWRP installation path. Galaxy M32 4G recovery builds can be shared, but use firmware and a vbmeta setup appropriate to your model and installation path. Never relock the bootloader while running a custom ROM.
 
 Check whether your TWRP already ships the installer:
 
