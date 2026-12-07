@@ -1,5 +1,18 @@
 # Changelog — Galaxy M32 4G (SM-M325F, India)
 
+## [lineage-24.0-20261207](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/tag/lineage-24.0-20261207) — 2026-12-07
+
+Unofficial LineageOS 24.0 (Android 17), full OTA for SM-M325F (`m32dd`), build `1796664814`. Android security patch `2026-11-01`. For SM-M325F only.
+
+### Fixed
+- Installer consolidation: the full OTA now writes boot, DTBO and all three vbmeta images in addition to the four logical partitions. A failed firmware write now aborts the installation instead of being reported as success; previous India packages attempted these writes without checking the result.
+- This release requires [our OrangeFox port](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest). Do not use TWRP, the older community OrangeFox build, a separate vbmeta disabler, or a multidisabler.
+
+### Validation and known issues
+- Package contents and checksums were verified before publication. On-device clean installation and a data-preserving update of this exact build on SM-M325F are not yet confirmed; tester validation is pending. If the installation aborts, save the recovery log before rebooting - already-written partitions are not rolled back.
+- Intermittent call echo and ringback after answer were reported on preceding builds. Dual-SIM/IMS reliability and intermittent vibration remain unverified.
+
+
 ## [lineage-24.0-20261204](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/tag/lineage-24.0-20261204) — 2026-12-04
 
 Unofficial LineageOS 24.0 (Android 17), full OTA for SM-M325F (`m32dd`), build `1796407877`. Android security patch `2026-11-01`.

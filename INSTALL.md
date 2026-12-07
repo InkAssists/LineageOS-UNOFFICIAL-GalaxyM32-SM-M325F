@@ -1,101 +1,25 @@
-# First install — LineageOS 24.0 for Galaxy M32 4G, India SKU (SM-M325F)
+# Install LineageOS 24.0 with OrangeFox — Galaxy M32 4G (SM-M325F, India)
 
-Download the ROM ZIP and its SHA-256 file from the [latest India release](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/latest) and verify the checksum before flashing.
+**This ROM ZIP is for India SM-M325F only.** The OrangeFox recovery is shared with SM-M325FV (EU), but the ROM ZIPs are not interchangeable. Both models can report `m32` in recovery, so ZIP acceptance does not prove compatibility. The documented Samsung firmware baseline for this model is `M325FXXSDDYE3`; do not downgrade to bypass bootloader rollback restrictions.
 
-Do **not** use the `m32` zip on this phone. Both packages pass the same assert, so a
-wrong-SKU zip will not be rejected — it will install and then boot-loop on mismatched
-dtbo/vbmeta.
+## 1. Back up and unlock
 
-Preconditions: bootloader unlocked, TWRP 3.6.11 running, USB debugging works in TWRP
-(`adb devices` must show the device in state `recovery`, not `device`).
+Back up your data off-device. Unlocking the bootloader and formatting data erase apps and internal storage. **Never relock the bootloader while custom firmware is installed.**
 
----
+If still locked: in Samsung Android, enable Developer options by tapping **Build number** seven times, then enable **OEM unlocking**. Power off, hold **Volume Up + Volume Down**, and connect USB to a computer. On the warning screen, hold **Volume Up** to enter the bootloader unlock screen and follow the on-device confirmation. After the reset, let Samsung Android complete its initial boot and verify that the bootloader is unlocked before flashing recovery.
 
-## 0. Sanity checks
+## 2. Install our OrangeFox port
 
-```
-adb devices -l
-adb shell getprop ro.boot.bootloader
-```
+Download [OrangeFox for Galaxy M32 4G](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest), verify its SHA-256, then follow the [OrangeFox installation guide](https://github.com/InkAssists/OrangeFox-GalaxyM32/blob/main/INSTALL.md). Flash it in Samsung Download Mode and boot directly into OrangeFox. Do not use TWRP, the older community OrangeFox build, a separate vbmeta disabler, or a multidisabler for this procedure.
 
-Note: `model:` reported by TWRP is not a reliable SKU indicator — confirm SM-M325F in stock Settings, on the device label, or in Download Mode. Verify the ZIP hash separately.
+## 3. Clean install (from stock or when the release notes require it)
 
-## 1. Initialise the device for custom ROMs (first time only)
+1. Download the India ROM ZIP and matching `.sha256sum` from the [latest India release](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/latest). Verify the SHA-256 on your computer and install [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools).
+2. In OrangeFox, open **Wipe → Format Data** and type `yes`. A normal wipe is not the same as **Format Data**. This erases internal storage.
+3. In OrangeFox, start **ADB Sideload**. On the computer, run `adb sideload <India-ROM-filename.zip>`, replacing the placeholder with the downloaded ZIP's filename. Keep the ZIP on the computer; do not create `/data/local/tmp` or stage files on freshly formatted internal storage. Wait for OrangeFox itself to report success. The OTA writes the system partitions, boot, DTBO and all three vbmeta images; a firmware write failure aborts the installation. If installation fails, save the recovery log and stop; rebooting after a failed flash is not a rollback, because already-written partitions are not restored.
+4. For optional Google Apps, follow the [GApps guide](GAPPS.md) **before** booting Android. Otherwise choose **Reboot → System**.
+5. After setup, enable USB debugging if you want to verify the install. Run `adb shell getprop ro.build.version.incremental` and compare the result with the ID in the release notes (`1796664814` for lineage-24.0-20261207).
 
-This is the step that has to happen once, while a Samsung stock system is still on
-the phone. It disables the auto-restore of stock recovery and Samsung's security
-services that otherwise fight the custom ROM. Skip it if the phone already ran a
-custom ROM before.
+## 4. Update an existing India installation
 
-Before starting, back up your data off-device. Bootloader unlocking and Format Data erase user data. This guide documents the TWRP installation path. Galaxy M32 4G recovery builds can be shared, but use firmware and a vbmeta setup appropriate to your model and installation path. Never relock the bootloader while running a custom ROM.
-
-Check whether your TWRP already ships the installer:
-
-```
-adb shell which multidisabler
-```
-
-**If it prints a path** (Mujammil's TWRP does):
-
-```
-adb shell multidisabler
-```
-
-**If it prints nothing**, flash the zip instead:
-
-```
-adb push multidisabler-samsung-3.1.zip /tmp/
-adb shell twrp install /tmp/multidisabler-samsung-3.1.zip
-```
-
-Either way you must see the script finish without errors. Reboot to recovery once
-afterwards (`adb reboot recovery`) so /data is usable again.
-
-## 2. Format data (required for a clean install)
-
-```
-adb shell twrp format data
-```
-
-Use `format data`, **not** `wipe data` — a plain wipe leaves /data/media and the
-encryption metadata in place, and the new ROM will fail to boot.
-
-Everything in `/data` and `/sdcard` is gone after this step. Copy photos and downloads
-off the phone first. Nothing you push before this step survives it.
-
-## 3. Prepare the ROM ZIP
-
-Use a microSD card readable in TWRP for the verified ROM ZIP. Do not stage it in
-`/data/local/tmp` after formatting: creating that directory from recovery can prevent
-an encrypted clean install from booting.
-
-## 4. Install
-
-In TWRP, choose **Install → Select Storage**, select the microSD card and choose the ROM ZIP.
-
-Expected tail of the output:
-
-```
-Patching system image unconditionally...
-Patching vendor image unconditionally...
-Patching product image unconditionally...
-Patching odm image unconditionally...
-Patching firmware images...
-script succeeded: result was [1.000000]
-```
-
-## 5. Reboot
-
-If you want Google Apps, follow the [optional GApps guide](GAPPS.md) **before the first system boot**.
-
-```
-adb shell sync
-adb shell twrp reboot
-```
-
-First boot takes about 5 minutes and adb is not available during it. Leave the phone
-alone until the setup wizard appears.
-
-## 6. Verify the installed build
-
-After setup, re-enable USB debugging and compare `adb shell getprop ro.build.version.incremental` with the build ID in the release notes. A successful TWRP install message alone does not prove the new build booted.
+Back up your data, check the target release notes, and make sure our current OrangeFox is installed. For a supported in-place update, reboot to OrangeFox and sideload the verified India ZIP **without Format Data**. Stop if OrangeFox reports an error. The ROM ZIP does not replace your installed recovery. A data-preserving update of this exact build has not been separately validated on SM-M325F yet; see the release notes.
