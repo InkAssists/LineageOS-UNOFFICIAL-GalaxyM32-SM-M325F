@@ -14,6 +14,8 @@ This repository hosts unofficial LineageOS 24.0 (Android 17) full OTA packages f
 
 Check your exact model number before flashing. The **SM-M325FV (EU)** has its own [release channel](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325FV/releases/latest). Both variants can report `m32` in recovery, so ZIP acceptance does not establish compatibility. Back up your data before installing and never relock the bootloader while running custom firmware.
 
+The [OrangeFox port published for SM-M325FV](https://github.com/InkAssists/OrangeFox-GalaxyM32) is EU-only. Do not flash it on the India model; follow the [India installation guide](INSTALL.md) instead.
+
 ## Credits
 
 Thanks to [LineageOS](https://lineageos.org/), [samsung-mt6768-aosp](https://github.com/samsung-mt6768-aosp) for the device trees, Mujammil for TWRP, and Loki for testing the India builds.
