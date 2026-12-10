@@ -14,10 +14,11 @@ Download [OrangeFox for Galaxy M32 4G](https://github.com/InkAssists/OrangeFox-G
 
 ## 3. Flash the one-time firmware images (dtbo and vbmeta)
 
-`dtbo` and the top-level `vbmeta` sit in a 16 MiB region at 112-128 MiB that the
-bootloader write-protects permanently; it also holds `lk` and `btd`. Neither the
-recovery nor the kernel can write there, so these two images are installed
-exactly once, from Samsung Download Mode:
+`dtbo` and the top-level `vbmeta` sit in the eMMC region (WP groups 3-15,
+24-128 MiB, alongside `nvram`-`btd`) that the bootloader power-on write-protects
+(eMMC WP type 2) on every normal and recovery boot. Neither the recovery nor the
+kernel can write there, so these two images are installed exactly once from
+Samsung Download Mode (as a separate AP flash from OrangeFox):
 
 1. Download `m32dd-download-mode-AP.tar` and its `.sha256sum` from the India
    release assets and verify the SHA-256 on your computer. The archive contains
@@ -39,9 +40,9 @@ and then abort, because `vbmeta` on the device would still be the old one.
 
 1. Download the India ROM ZIP and matching `.sha256sum` from the [latest India release](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/latest). Verify the SHA-256 on your computer and install [Android Platform Tools](https://developer.android.com/tools/releases/platform-tools).
 2. In OrangeFox, open **Wipe → Format Data** and type `yes`. A normal wipe is not the same as **Format Data**. This erases internal storage.
-3. In OrangeFox, start **ADB Sideload**. On the computer, run `adb sideload <India-ROM-filename.zip>`, replacing the placeholder with the downloaded ZIP's filename. Keep the ZIP on the computer; do not create `/data/local/tmp` or stage files on freshly formatted internal storage. Wait for OrangeFox itself to report success. The OTA writes the system partitions, boot, DTBO and all three vbmeta images; a firmware write failure aborts the installation. If installation fails, save the recovery log and stop; rebooting after a failed flash is not a rollback, because already-written partitions are not restored.
+3. In OrangeFox, start **ADB Sideload**. On the computer, run `adb sideload <India-ROM-filename.zip>`, replacing the placeholder with the downloaded ZIP's filename. Keep the ZIP on the computer; do not create `/data/local/tmp` or stage files on freshly formatted internal storage. Wait for OrangeFox itself to report success. The installer re-reads every written partition and aborts on any mismatch (`E3100` for package images, `E3101` for the logical partitions), so an error message means the flash really did not complete. If installation fails, save the recovery log and stop; rebooting after a failed flash is not a rollback, because already-written partitions are not restored.
 4. For optional Google Apps, follow the [GApps guide](GAPPS.md) **before** booting Android. Otherwise choose **Reboot → System**.
-5. After setup, enable USB debugging if you want to verify the install. Run `adb shell getprop ro.build.version.incremental` and compare the result with the ID in the release notes (`1796664814` for lineage-24.0-20261207).
+5. After setup, enable USB debugging if you want to verify the install. Run `adb shell getprop ro.build.version.incremental` and compare the result with the ID in the release notes (`1796924143` for lineage-24.0-20261210).
 
 ## 5. Update an existing India installation
 
