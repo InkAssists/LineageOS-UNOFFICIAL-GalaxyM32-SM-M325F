@@ -1,5 +1,23 @@
 # Changelog — Galaxy M32 4G (SM-M325F, India)
 
+## [lineage-24.0-20261210](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/tag/lineage-24.0-20261210) — 2026-12-10
+
+Unofficial LineageOS 24.0 (Android 17), full OTA for SM-M325F (`m32dd`), build `1796924143`. Android security patch `2026-11-01`. For SM-M325F only.
+
+### Fixed
+- **Installer verifies every partition.** After writing, the updater re-reads `boot`, `dtbo`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor` and the ranges `block_image_update` actually wrote in `system`, `vendor`, `product` and `odm`, and aborts on any mismatch (`E3100`/`E3101`).
+- **Native App Zygote:** capability queries are limited to the range the running kernel supports.
+- **VoLTE:** an unrelated SIP CANCEL or BYE no longer stops an active call. The INVITE CSeq and a zero Content-Length are serialized as separate headers in the SIP 487 response.
+- **AOD:** the short display wake lock used by EU for clock ticks while the display is in doze suspend is now enabled. Commit `5e7d1a0` also sets `config_dozeAlwaysOnEnabled=false` so AOD is opt-in by default, matching EU.
+
+### Changed
+- **Top-level `vbmeta` is chain-only and byte-identical across builds.** `dtbo` and `vbmeta` sit in the eMMC region (WP groups 3-15, 24-128 MiB) that the bootloader power-on write-protects (eMMC WP type 2) on every normal and recovery boot. Flash `m32dd-download-mode-AP.tar` once in Samsung Download Mode as a separate AP flash from OrangeFox; every later update installs entirely from OrangeFox.
+
+### Validation and known issues
+- Built and host-gated with the same installer and static `vbmeta` as EU; **no on-device validation on SM-M325F yet.**
+- Requires [OrangeFox for Galaxy M32](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest) (`2026-12-10-v13`).
+
+
 ## [lineage-24.0-20261207](https://github.com/InkAssists/LineageOS-UNOFFICIAL-GalaxyM32-SM-M325F/releases/tag/lineage-24.0-20261207) — 2026-12-07
 
 Unofficial LineageOS 24.0 (Android 17), full OTA for SM-M325F (`m32dd`), build `1796664814`. Android security patch `2026-11-01`. For SM-M325F only.
