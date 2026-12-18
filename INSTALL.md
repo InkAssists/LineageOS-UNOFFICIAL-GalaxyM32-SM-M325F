@@ -10,7 +10,7 @@ If still locked: in Samsung Android, enable Developer options by tapping **Build
 
 ## 2. Install our OrangeFox port
 
-Download [OrangeFox for Galaxy M32 4G](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest), verify its SHA-256, then follow the [OrangeFox installation guide](https://github.com/InkAssists/OrangeFox-GalaxyM32/blob/main/INSTALL.md). Flash it in Samsung Download Mode and boot directly into OrangeFox. Do not use TWRP, the older community OrangeFox build, a separate vbmeta disabler, or a multidisabler for this procedure.
+Download [OrangeFox for Galaxy M32 4G](https://github.com/InkAssists/OrangeFox-GalaxyM32/releases/latest), verify its SHA-256, then follow the [OrangeFox installation guide](https://github.com/InkAssists/OrangeFox-GalaxyM32/blob/main/INSTALL.md). Flash it in Samsung Download Mode and boot directly into OrangeFox. Use the latest OrangeFox release: the 2026-12-18 India build includes the runtime Android security-patch reader needed for December 2026 and newer ROMs; older builds up to 2026-12-10 use a baked patch level and may not show the PIN prompt. Do not use TWRP, the older community OrangeFox build, a separate vbmeta disabler, or a multidisabler for this procedure.
 
 ## 3. Flash the one-time firmware images (dtbo and vbmeta)
 
@@ -42,7 +42,7 @@ and then abort, because `vbmeta` on the device would still be the old one.
 2. In OrangeFox, open **Wipe → Format Data** and type `yes`. A normal wipe is not the same as **Format Data**. This erases internal storage.
 3. In OrangeFox, start **ADB Sideload**. On the computer, run `adb sideload <India-ROM-filename.zip>`, replacing the placeholder with the downloaded ZIP's filename. Keep the ZIP on the computer; do not create `/data/local/tmp` or stage files on freshly formatted internal storage. Wait for OrangeFox itself to report success. The installer re-reads every written partition and aborts on any mismatch (`E3100` for package images, `E3101` for the logical partitions), so an error message means the flash really did not complete. If installation fails, save the recovery log and stop; rebooting after a failed flash is not a rollback, because already-written partitions are not restored.
 4. For optional Google Apps, follow the [GApps guide](GAPPS.md) **before** booting Android. Otherwise choose **Reboot → System**.
-5. After setup, enable USB debugging if you want to verify the install. Run `adb shell getprop ro.build.version.incremental` and compare the result with the ID in the release notes (`1796924143` for lineage-24.0-20261210).
+5. After setup, enable USB debugging if you want to verify the install. Run `adb shell getprop ro.build.version.incremental` and compare the result with the ID in the release notes (`1797595494` for lineage-24.0-20261218).
 
 ## 5. Update an existing India installation
 
